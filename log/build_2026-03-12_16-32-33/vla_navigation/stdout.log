@@ -1,0 +1,28 @@
+running develop
+running egg_info
+creating vla_navigation.egg-info
+writing vla_navigation.egg-info/PKG-INFO
+writing dependency_links to vla_navigation.egg-info/dependency_links.txt
+writing entry points to vla_navigation.egg-info/entry_points.txt
+writing requirements to vla_navigation.egg-info/requires.txt
+writing top-level names to vla_navigation.egg-info/top_level.txt
+writing manifest file 'vla_navigation.egg-info/SOURCES.txt'
+reading manifest file 'vla_navigation.egg-info/SOURCES.txt'
+writing manifest file 'vla_navigation.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages/vla-navigation.egg-link (link to .)
+Installing vla_commander script to /home/het/Downloads/final_backup/install/vla_navigation/lib/vla_navigation
+Installing vla_nav_node script to /home/het/Downloads/final_backup/install/vla_navigation/lib/vla_navigation
+
+Installed /home/het/Downloads/final_backup/build/vla_navigation
+running symlink_data
+creating /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index
+creating /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index/resource_index
+creating /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index/resource_index/packages
+symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/resource/vla_navigation -> /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index/resource_index/packages
+symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/package.xml -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation
+creating /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/launch
+symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/launch/vla_dwa_demo.launch.py -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/launch
+symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/launch/vla_vfh_demo.launch.py -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/launch
+creating /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/config
+symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/config/vla_nav_config.yaml -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/config

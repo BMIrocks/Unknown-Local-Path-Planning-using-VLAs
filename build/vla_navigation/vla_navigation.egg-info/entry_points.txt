@@ -1,0 +1,3 @@
+[console_scripts]
+vla_commander = vla_navigation.vla_commander:main
+vla_nav_node = vla_navigation.vla_nav_node:main

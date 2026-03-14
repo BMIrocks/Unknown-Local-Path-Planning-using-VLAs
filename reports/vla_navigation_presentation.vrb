@@ -1,0 +1,13 @@
+\frametitle{Reproducibility Commands}
+\begin{lstlisting}[style=code]
+cd ~/Downloads/final_backup
+bash setup_vla.sh
+source .venv_vla/bin/activate
+source install/setup.bash
+# Launch one demo
+ros2 launch vla_navigation vla_dwa_demo.launch.py
+# or
+ros2 launch vla_navigation vla_vfh_demo.launch.py
+# Send language commands in another terminal
+ros2 run vla_navigation vla_commander
+\end{lstlisting}

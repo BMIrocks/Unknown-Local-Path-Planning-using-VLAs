@@ -1,0 +1,38 @@
+# DWA Planner Parameters (TurtleBot3 Burger)
+# Based on amslabtech/dwa_planner
+
+dwa_planner:
+  ros__parameters:
+    # Target
+    TARGET_VELOCITY: 0.22
+
+    # Simulation
+    PREDICT_TIME: 3.0
+    SIM_TIME_SAMPLES: 10
+    SIM_PERIOD: 0.1
+    SIM_DIRECTION: 1.57
+    SLOW_VELOCITY_TH: 0.1
+    VELOCITY_SAMPLES: 3
+    YAWRATE_SAMPLES: 20
+
+    # Cost Gains
+    OBSTACLE_COST_GAIN: 1.0
+    TO_GOAL_COST_GAIN: 0.8
+    SPEED_COST_GAIN: 0.4
+    PATH_COST_GAIN: 0.4
+
+    # Obstacle Detection
+    ANGLE_RESOLUTION: 0.087
+    OBS_RANGE: 3.5
+
+    # Goal Tolerance
+    GOAL_THRESHOLD: 0.3
+    TURN_DIRECTION_THRESHOLD: 0.1
+    ANGLE_TO_GOAL_TH: 0.78
+
+    # Other
+    HZ: 20.0
+    GLOBAL_FRAME: "odom"
+    SUBSCRIBE_COUNT_TH: 3
+    SLEEP_TIME_AFTER_FINISH: 0.5
+    V_PATH_WIDTH: 0.02

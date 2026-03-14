@@ -1,0 +1,41 @@
+# VFH+ Parameters for TurtleBot3 Waffle / Waffle Pi
+vfh_planner:
+  ros__parameters:
+    # --- VFH+ histogram parameters ---
+    num_sectors: 72
+    threshold_high: 0.20
+    threshold_low: 0.10
+    smoothing_window: 5
+    min_valley_width: 3
+    wide_valley_threshold: 12
+    max_obs_dist: 1.5
+
+    # --- VFH+ obstacle enlargement (Waffle) ---
+    robot_radius: 0.17
+    safety_dist: 0.10
+
+    # --- VFH+ turning-radius masking ---
+    min_turning_radius: 0.10
+
+    # --- VFH+ cost weights ---
+    mu1: 5.0
+    mu2: 2.0
+    mu3: 2.0
+
+    # --- Robot / frame parameters (Waffle) ---
+    ROBOT_FRAME: "base_footprint"
+    GLOBAL_FRAME: "odom"
+    goal_threshold: 0.3
+    max_linear_vel: 0.26
+    max_angular_vel: 1.82
+    angular_threshold: 0.3
+
+    # --- PID ---
+    pid_kp: 1.2
+    pid_ki: 0.0
+    pid_kd: 0.4
+
+    # --- Timing / Visualization ---
+    HZ: 20.0
+    V_PATH_WIDTH: 0.02
+    SUBSCRIBE_COUNT_TH: 3

@@ -1,0 +1,47 @@
+# VFH+ (Vector Field Histogram Plus)
+# VFH+ enhancements:
+#   1. Obstacle enlargement by robot radius + safety
+#   2. Hysteresis thresholding (tau_high / tau_low)
+#   3. Masked histogram (turning-radius constraints)
+#   4. Three-component cost function (mu1, mu2, mu3)
+#   5. Wide/narrow valley distinction
+vfh_planner:
+  ros__parameters:
+    # --- VFH+ histogram parameters ---
+    num_sectors: 72             # 360/72 = 5 degrees per sector
+    threshold_high: 0.20        # Hysteresis upper threshold (free -> blocked)
+    threshold_low: 0.10         # Hysteresis lower threshold (blocked -> free)
+    smoothing_window: 5         # Moving average window size
+    min_valley_width: 3         # Minimum consecutive free sectors for a valley
+    wide_valley_threshold: 12   # Sectors: wider = "wide valley" strategy
+    max_obs_dist: 1.5           # Max distance to consider obstacles [m]
+
+    # --- VFH+ obstacle enlargement ---
+    robot_radius: 0.105         # TurtleBot3 Burger physical radius [m]
+    safety_dist: 0.10           # Additional safety clearance [m]
+
+    # --- VFH+ turning-radius masking ---
+    min_turning_radius: 0.08    # Minimum turning radius [m]
+
+    # --- VFH+ three-component cost weights ---
+    mu1: 5.0                    # Target direction weight (dominant)
+    mu2: 2.0                    # Current heading alignment weight
+    mu3: 2.0                    # Previous direction smoothness weight
+
+    # --- Robot / frame parameters ---
+    ROBOT_FRAME: "base_footprint"
+    GLOBAL_FRAME: "odom"
+    goal_threshold: 0.3         # Distance to consider goal reached [m]
+    max_linear_vel: 0.22        # TurtleBot3 Burger max [m/s]
+    max_angular_vel: 2.84       # TurtleBot3 Burger max [rad/s]
+    angular_threshold: 0.3      # Below this, drive mostly forward [rad]
+
+    # --- PID for angular control ---
+    pid_kp: 1.2
+    pid_ki: 0.0
+    pid_kd: 0.4
+
+    # --- Timing / Visualization ---
+    HZ: 20.0
+    V_PATH_WIDTH: 0.02
+    SUBSCRIBE_COUNT_TH: 3

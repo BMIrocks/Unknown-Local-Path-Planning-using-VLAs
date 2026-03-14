@@ -1,0 +1,21 @@
+# Robot Parameters (TurtleBot3 Waffle / Waffle Pi)
+# Used by VLA launch files that need the Waffle camera
+
+dwa_planner:
+  ros__parameters:
+    ROBOT_FRAME: "base_footprint"
+
+    # Robot Size — Waffle 281×306 mm → radius ≈ 0.22 m
+    ROBOT_RADIUS: 0.22
+    FOOTPRINT_PADDING: 0.03
+
+    # Motion Limits (TurtleBot3 Waffle)
+    MAX_VELOCITY: 0.26
+    MIN_VELOCITY: 0.0
+    MAX_YAWRATE: 1.82
+    MIN_YAWRATE: 0.05
+    MAX_IN_PLACE_YAWRATE: 0.6
+    MIN_IN_PLACE_YAWRATE: 0.3
+    MAX_ACCELERATION: 0.5
+    MAX_DECELERATION: 2.0
+    MAX_D_YAWRATE: 3.2

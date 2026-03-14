@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: vla-navigation
+Version: 1.0.0
+Summary: VLA-enhanced navigation for TurtleBot3 with CLIP grounding and semantic mapping
+Maintainer: user
+Maintainer-email: user@todo.todo
+License: MIT

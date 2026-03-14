@@ -1,0 +1,30 @@
+[0.671s] Invoking command in '/home/het/Downloads/final_backup/build/vla_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/het/Downloads/final_backup/build/vla_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/het/Downloads/final_backup/build/vla_navigation/build --no-deps symlink_data
+[0.882s] running develop
+[1.005s] running egg_info
+[1.005s] creating vla_navigation.egg-info
+[1.017s] writing vla_navigation.egg-info/PKG-INFO
+[1.017s] writing dependency_links to vla_navigation.egg-info/dependency_links.txt
+[1.017s] writing entry points to vla_navigation.egg-info/entry_points.txt
+[1.017s] writing requirements to vla_navigation.egg-info/requires.txt
+[1.017s] writing top-level names to vla_navigation.egg-info/top_level.txt
+[1.017s] writing manifest file 'vla_navigation.egg-info/SOURCES.txt'
+[1.041s] reading manifest file 'vla_navigation.egg-info/SOURCES.txt'
+[1.041s] writing manifest file 'vla_navigation.egg-info/SOURCES.txt'
+[1.054s] running build_ext
+[1.054s] Creating /home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages/vla-navigation.egg-link (link to .)
+[1.054s] Installing vla_commander script to /home/het/Downloads/final_backup/install/vla_navigation/lib/vla_navigation
+[1.055s] Installing vla_nav_node script to /home/het/Downloads/final_backup/install/vla_navigation/lib/vla_navigation
+[1.055s] 
+[1.055s] Installed /home/het/Downloads/final_backup/build/vla_navigation
+[1.055s] running symlink_data
+[1.055s] creating /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index
+[1.055s] creating /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index/resource_index
+[1.055s] creating /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index/resource_index/packages
+[1.055s] symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/resource/vla_navigation -> /home/het/Downloads/final_backup/install/vla_navigation/share/ament_index/resource_index/packages
+[1.055s] symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/package.xml -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation
+[1.055s] creating /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/launch
+[1.055s] symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/launch/vla_dwa_demo.launch.py -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/launch
+[1.055s] symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/launch/vla_vfh_demo.launch.py -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/launch
+[1.055s] creating /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/config
+[1.055s] symbolically linking /home/het/Downloads/final_backup/build/vla_navigation/config/vla_nav_config.yaml -> /home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/config
+[1.074s] Invoked command in '/home/het/Downloads/final_backup/build/vla_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/het/Downloads/final_backup/build/vla_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/het/Downloads/final_backup/build/vla_navigation/build --no-deps symlink_data

@@ -1,0 +1,17 @@
+vla_nav_node:
+  ros__parameters:
+    # --- CLIP model ---
+    clip_model: "openai/clip-vit-base-patch32"
+    device: "cpu"                   # "cpu" or "cuda:0"
+
+    # --- Semantic map (VLMaps-inspired) ---
+    map_resolution: 0.2             # metres per cell
+    map_size: 100                   # cells per side (100 × 0.2 m = 20 m)
+    map_update_interval: 2.0        # seconds between map updates
+
+    # --- Grounding ---
+    similarity_threshold: 0.15      # minimum CLIP cosine-sim to accept
+    camera_hfov: 1.085              # Waffle Pi camera ≈ 62°
+
+    # --- Goal publishing ---
+    goal_frame: "odom"

@@ -1,0 +1,1 @@
+/home/het/Downloads/final_backup/build/local_planner/ament_cmake_environment_hooks/local_setup.sh

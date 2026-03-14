@@ -1,0 +1,18 @@
+[1.360s] Invoking command in '/home/het/Downloads/final_backup/build/vla_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/het/Downloads/final_backup/build/vla_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/het/Downloads/final_backup/build/vla_navigation/build --no-deps symlink_data
+[1.733s] running develop
+[1.955s] running egg_info
+[1.975s] writing vla_navigation.egg-info/PKG-INFO
+[1.976s] writing dependency_links to vla_navigation.egg-info/dependency_links.txt
+[1.976s] writing entry points to vla_navigation.egg-info/entry_points.txt
+[1.976s] writing requirements to vla_navigation.egg-info/requires.txt
+[1.976s] writing top-level names to vla_navigation.egg-info/top_level.txt
+[2.019s] reading manifest file 'vla_navigation.egg-info/SOURCES.txt'
+[2.020s] writing manifest file 'vla_navigation.egg-info/SOURCES.txt'
+[2.042s] running build_ext
+[2.042s] Creating /home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages/vla-navigation.egg-link (link to .)
+[2.043s] Installing vla_commander script to /home/het/Downloads/final_backup/install/vla_navigation/lib/vla_navigation
+[2.043s] Installing vla_nav_node script to /home/het/Downloads/final_backup/install/vla_navigation/lib/vla_navigation
+[2.043s] 
+[2.044s] Installed /home/het/Downloads/final_backup/build/vla_navigation
+[2.044s] running symlink_data
+[2.079s] Invoked command in '/home/het/Downloads/final_backup/build/vla_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/het/Downloads/final_backup/build/vla_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/het/Downloads/final_backup/build/vla_navigation/build --no-deps symlink_data

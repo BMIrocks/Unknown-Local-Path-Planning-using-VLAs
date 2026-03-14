@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/het/Downloads/final_backup/build/local_planner/dwa_planner" "/home/het/Downloads/final_backup/build/local_planner/vfh_planner" "TARGETS" "dwa_planner" "vfh_planner" "DESTINATION" "lib/local_planner")

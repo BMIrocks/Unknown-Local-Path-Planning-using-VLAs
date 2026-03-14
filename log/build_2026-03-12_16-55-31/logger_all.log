@@ -1,0 +1,153 @@
+[0.092s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install', '--paths', '.', 'vla_navigation', '--packages-select', 'local_planner', 'vla_navigation']
+[0.092s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=20, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=['/home/het/Downloads/final_backup', '/home/het/Downloads/final_backup/vla_navigation'], packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['local_planner', 'vla_navigation'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x75a5a7498d70>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x75a5a74988f0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x75a5a74988f0>>, mixin_verb=('build',))
+[0.131s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.131s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.131s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.132s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.132s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.132s] Level 1:colcon.colcon_core.package_discovery:PathPackageDiscovery.discover(['/home/het/Downloads/final_backup', '/home/het/Downloads/final_backup/vla_navigation'])
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extensions ['ignore', 'ignore_ament_install']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extension 'ignore'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extension 'ignore_ament_install'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extensions ['colcon_pkg']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extension 'colcon_pkg'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extensions ['colcon_meta']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extension 'colcon_meta'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extensions ['ros']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup) by extension 'ros'
+[0.153s] DEBUG:colcon.colcon_core.package_identification:Package '/home/het/Downloads/final_backup' with type 'ros.ament_cmake' and name 'local_planner'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extensions ['ignore', 'ignore_ament_install']
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extension 'ignore'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extension 'ignore_ament_install'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extensions ['colcon_pkg']
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extension 'colcon_pkg'
+[0.153s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extensions ['colcon_meta']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extension 'colcon_meta'
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extensions ['ros']
+[0.154s] Level 1:colcon.colcon_core.package_identification:_identify(/home/het/Downloads/final_backup/vla_navigation) by extension 'ros'
+[0.154s] DEBUG:colcon.colcon_core.package_identification:Package '/home/het/Downloads/final_backup/vla_navigation' with type 'ros.ament_python' and name 'vla_navigation'
+[0.154s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.170s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.170s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.173s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/het/Downloads/final_backup/install
+[0.175s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 343 installed packages in /opt/ros/jazzy
+[0.176s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'cmake_target' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'cmake_clean_cache' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'cmake_clean_first' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'cmake_force_configure' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'ament_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'catkin_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'local_planner' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.205s] DEBUG:colcon.colcon_core.verb:Building package 'local_planner' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/het/Downloads/final_backup/build/local_planner', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/het/Downloads/final_backup/install/local_planner', 'merge_install': False, 'path': '/home/het/Downloads/final_backup', 'symlink_install': True, 'test_result_base': None}
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'cmake_target' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'cmake_clean_cache' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'cmake_clean_first' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'cmake_force_configure' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'ament_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'catkin_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'vla_navigation' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.205s] DEBUG:colcon.colcon_core.verb:Building package 'vla_navigation' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/het/Downloads/final_backup/build/vla_navigation', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/het/Downloads/final_backup/install/vla_navigation', 'merge_install': False, 'path': '/home/het/Downloads/final_backup/vla_navigation', 'symlink_install': True, 'test_result_base': None}
+[0.205s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.206s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.206s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/het/Downloads/final_backup' with build type 'ament_cmake'
+[0.206s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/het/Downloads/final_backup'
+[0.208s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.208s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.208s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.211s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/het/Downloads/final_backup/vla_navigation' with build type 'ament_python'
+[0.211s] Level 1:colcon.colcon_core.shell:create_environment_hook('vla_navigation', 'ament_prefix_path')
+[0.212s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/hook/ament_prefix_path.ps1'
+[0.212s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/hook/ament_prefix_path.dsv'
+[0.212s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/hook/ament_prefix_path.sh'
+[0.213s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.213s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.218s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/het/Downloads/final_backup/build/local_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(.venv_vla) VIRTUAL_ENV_PROMPT=(.venv_vla) /usr/bin/cmake --build /home/het/Downloads/final_backup/build/local_planner -- -j20 -l20
+[0.368s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/het/Downloads/final_backup/vla_navigation'
+[0.369s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.369s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.372s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/het/Downloads/final_backup/build/local_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(.venv_vla) VIRTUAL_ENV_PROMPT=(.venv_vla) /usr/bin/cmake --build /home/het/Downloads/final_backup/build/local_planner -- -j20 -l20
+[0.383s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/het/Downloads/final_backup/build/local_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(.venv_vla) VIRTUAL_ENV_PROMPT=(.venv_vla) /usr/bin/cmake --install /home/het/Downloads/final_backup/build/local_planner
+[0.404s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(local_planner)
+[0.404s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/het/Downloads/final_backup/build/local_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(.venv_vla) VIRTUAL_ENV_PROMPT=(.venv_vla) /usr/bin/cmake --install /home/het/Downloads/final_backup/build/local_planner
+[0.406s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner' for CMake module files
+[0.406s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner' for CMake config files
+[0.406s] Level 1:colcon.colcon_core.shell:create_environment_hook('local_planner', 'cmake_prefix_path')
+[0.406s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/hook/cmake_prefix_path.ps1'
+[0.407s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/hook/cmake_prefix_path.dsv'
+[0.407s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/hook/cmake_prefix_path.sh'
+[0.407s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/lib'
+[0.407s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/bin'
+[0.408s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/lib/pkgconfig/local_planner.pc'
+[0.408s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/lib/python3.12/site-packages'
+[0.408s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/bin'
+[0.408s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.ps1'
+[0.409s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.dsv'
+[0.409s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.sh'
+[0.409s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.bash'
+[0.410s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.zsh'
+[0.410s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/het/Downloads/final_backup/install/local_planner/share/colcon-core/packages/local_planner)
+[0.410s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(local_planner)
+[0.411s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner' for CMake module files
+[0.411s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner' for CMake config files
+[0.411s] Level 1:colcon.colcon_core.shell:create_environment_hook('local_planner', 'cmake_prefix_path')
+[0.411s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/hook/cmake_prefix_path.ps1'
+[0.411s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/hook/cmake_prefix_path.dsv'
+[0.412s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/hook/cmake_prefix_path.sh'
+[0.412s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/lib'
+[0.412s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/bin'
+[0.412s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/lib/pkgconfig/local_planner.pc'
+[0.412s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/lib/python3.12/site-packages'
+[0.412s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/local_planner/bin'
+[0.412s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.ps1'
+[0.413s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.dsv'
+[0.413s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.sh'
+[0.413s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.bash'
+[0.413s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.zsh'
+[0.414s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/het/Downloads/final_backup/install/local_planner/share/colcon-core/packages/local_planner)
+[0.826s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/het/Downloads/final_backup/build/vla_navigation': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(.venv_vla) PYTHONPATH=/home/het/Downloads/final_backup/build/vla_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(.venv_vla) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/het/Downloads/final_backup/build/vla_navigation/build --no-deps symlink_data
+[1.227s] Level 1:colcon.colcon_core.shell:create_environment_hook('vla_navigation', 'pythonpath_develop')
+[1.228s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/build/vla_navigation/share/vla_navigation/hook/pythonpath_develop.ps1'
+[1.228s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/het/Downloads/final_backup/build/vla_navigation' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(.venv_vla) PYTHONPATH=/home/het/Downloads/final_backup/build/vla_navigation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(.venv_vla) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/het/Downloads/final_backup/build/vla_navigation/build --no-deps symlink_data
+[1.228s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/het/Downloads/final_backup/build/vla_navigation/share/vla_navigation/hook/pythonpath_develop.dsv'
+[1.229s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/build/vla_navigation/share/vla_navigation/hook/pythonpath_develop.sh'
+[1.229s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation' for CMake module files
+[1.229s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation' for CMake config files
+[1.230s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation/lib'
+[1.230s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation/bin'
+[1.230s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation/lib/pkgconfig/vla_navigation.pc'
+[1.230s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation/lib/python3.12/site-packages'
+[1.230s] Level 1:colcon.colcon_core.shell:create_environment_hook('vla_navigation', 'pythonpath')
+[1.230s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/hook/pythonpath.ps1'
+[1.230s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/hook/pythonpath.dsv'
+[1.231s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/hook/pythonpath.sh'
+[1.231s] Level 1:colcon.colcon_core.environment:checking '/home/het/Downloads/final_backup/install/vla_navigation/bin'
+[1.231s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(vla_navigation)
+[1.231s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/package.ps1'
+[1.232s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/package.dsv'
+[1.232s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/package.sh'
+[1.232s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/package.bash'
+[1.232s] INFO:colcon.colcon_core.shell:Creating package script '/home/het/Downloads/final_backup/install/vla_navigation/share/vla_navigation/package.zsh'
+[1.233s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/het/Downloads/final_backup/install/vla_navigation/share/colcon-core/packages/vla_navigation)
+[1.233s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.233s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.233s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.233s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.239s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.239s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.239s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.251s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.251s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/het/Downloads/final_backup/install/local_setup.ps1'
+[1.252s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/het/Downloads/final_backup/install/_local_setup_util_ps1.py'
+[1.253s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/het/Downloads/final_backup/install/setup.ps1'
+[1.253s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/het/Downloads/final_backup/install/local_setup.sh'
+[1.254s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/het/Downloads/final_backup/install/_local_setup_util_sh.py'
+[1.254s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/het/Downloads/final_backup/install/setup.sh'
+[1.255s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/het/Downloads/final_backup/install/local_setup.bash'
+[1.255s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/het/Downloads/final_backup/install/setup.bash'
+[1.256s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/het/Downloads/final_backup/install/local_setup.zsh'
+[1.256s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/het/Downloads/final_backup/install/setup.zsh'

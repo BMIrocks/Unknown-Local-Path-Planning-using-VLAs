@@ -1,0 +1,377 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\title{VLA-Enhanced Navigation for TurtleBot3}
+\subtitle{Integration Report: Local Planning + Vision-Language Intelligence}
+\author{Project Report}
+\date{March 2026}
+
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  showstringspaces=false
+}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Problem Statement}
+\textbf{Initial objective}
+\begin{itemize}
+  \item Keep existing local planners (DWA and VFH+) unchanged.
+  \item Migrate stack from ROS2 Humble + Gazebo Classic to ROS2 Jazzy + Gazebo Sim.
+  \item Add natural-language navigation capability using vision-language intelligence.
+  \item Make the system runnable end-to-end in simulation.
+\end{itemize}
+
+\textbf{Core challenge}
+\begin{itemize}
+  \item Foundation VLAs are mostly manipulation-oriented, but this project is mobile navigation.
+  \item Required a practical adaptation layer from language and vision to \texttt{/goal\_pose}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What Is a VLA?}
+\textbf{VLA = Vision-Language-Action model}
+\begin{itemize}
+  \item Input: image observations + language instruction.
+  \item Output: action policy (often robot control commands).
+  \item Typical use: robot manipulation, pick-and-place, mobile embodied tasks.
+\end{itemize}
+
+\textbf{Models analyzed in this project}
+\begin{itemize}
+  \item OpenVLA (generalist 7B vision-language-action model).
+  \item CogACT (action diffusion with chunked predictions).
+  \item OpenPI (server-based policy inference).
+  \item Octo (lightweight generalist policy family).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Unknown Local Planning Project: Technical Summary}
+\textbf{Existing package: \texttt{local\_planner}}
+\begin{itemize}
+  \item Planner 1: DWA (Dynamic Window Approach), C++ node \texttt{dwa\_planner}.
+  \item Planner 2: VFH+ (Vector Field Histogram Plus), C++ node \texttt{vfh\_planner}.
+  \item Input topics: \texttt{/goal\_pose}, \texttt{/odom}, \texttt{/scan}.
+  \item Output topic: \texttt{/cmd\_vel}.
+  \item Visualization: RViz trajectories/histograms and goal marker in Gazebo.
+\end{itemize}
+
+\textbf{Important constraint honored}
+\begin{itemize}
+  \item DWA and VFH+ algorithms were not modified.
+  \item VLA integration is an upstream semantic goal generation layer.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{DWA Planner Behavior in This Project}
+\begin{itemize}
+  \item Builds a dynamic window from robot velocity and acceleration limits.
+  \item Samples candidate trajectories in velocity/yaw-rate space.
+  \item Evaluates each candidate with obstacle, goal, speed, and path costs.
+  \item Selects the minimum total cost and publishes \texttt{/cmd\_vel}.
+\end{itemize}
+
+\textbf{Code-level characteristics}
+\begin{itemize}
+  \item Subscribes: \texttt{/goal\_pose}, \texttt{/odom}, \texttt{/scan}.
+  \item Publishes candidate/selected trajectory markers.
+  \item Maintains metrics: path length, smoothness, stuck detection.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{VFH+ Planner Behavior in This Project}
+\begin{itemize}
+  \item Creates polar histogram from laser scan obstacles.
+  \item Applies smoothing and hysteresis thresholding.
+  \item Masks sectors not feasible under turning-radius constraints.
+  \item Chooses best steering direction via weighted cost:
+\end{itemize}
+
+\begin{equation*}
+J = \mu_1 \cdot \text{goal} + \mu_2 \cdot \text{heading} + \mu_3 \cdot \text{previous direction}
+\end{equation*}
+
+\begin{itemize}
+  \item Converts selected direction to angular velocity with PID.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Migration Work Completed (Jazzy + Gazebo Sim)}
+\begin{itemize}
+  \item Removed Gazebo Classic service dependency (\texttt{gazebo\_msgs}).
+  \item Added \texttt{ros\_gz\_bridge} dependency for ROS-Gazebo transport.
+  \item Updated world to Gazebo Sim compatible SDF (1.9, system plugins).
+  \item Rewrote goal marker spawner using \texttt{gz service} CLI.
+  \item Added command velocity bridge in launch files:
+\end{itemize}
+
+\begin{lstlisting}[style=code]
+/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist
+\end{lstlisting}
+
+\begin{itemize}
+  \item Result: robot motion path from planner to simulator restored.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{VLA Integration Strategy}
+\textbf{Design decision}
+\begin{itemize}
+  \item Do not replace local planner control logic.
+  \item Add a semantic front-end that converts language and vision into navigation goals.
+\end{itemize}
+
+\textbf{New ROS2 package: \texttt{vla\_navigation}}
+\begin{itemize}
+  \item \texttt{vla\_nav\_node.py}: orchestration node.
+  \item \texttt{clip\_interface.py}: CLIP encoding and patch grounding.
+  \item \texttt{semantic\_map.py}: VLMaps-inspired spatial memory.
+  \item \texttt{vla\_commander.py}: command-line language command sender.
+  \item \texttt{vla\_bridge.py}: optional adapters for OpenVLA/CogACT/OpenPI/Octo.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{System Architecture}
+\textbf{Data flow}
+\begin{itemize}
+  \item User command $\rightarrow$ \texttt{/vla/command}
+  \item \texttt{vla\_nav\_node} parses intent and resolves goal coordinates.
+  \item Resolved goal $\rightarrow$ \texttt{/goal\_pose}
+  \item DWA or VFH+ computes local control $\rightarrow$ \texttt{/cmd\_vel}
+  \item \texttt{ros\_gz\_bridge} forwards \texttt{/cmd\_vel} to Gazebo Sim transport.
+\end{itemize}
+
+\textbf{Perception inputs}
+\begin{itemize}
+  \item \texttt{/camera/image\_raw} for CLIP semantic grounding.
+  \item \texttt{/scan} for distance estimation and safe stand-off.
+  \item \texttt{/odom} for world-frame goal projection.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How Commands Are Interpreted}
+\textbf{Supported command classes in \texttt{vla\_nav\_node}}
+\begin{itemize}
+  \item Direct coordinates: \texttt{go to (3.0, 2.0)}
+  \item Relative movement: \texttt{go forward 2 meters}
+  \item Semantic query: \texttt{go to the blue cylinder}
+\end{itemize}
+
+\textbf{Parser behavior}
+\begin{itemize}
+  \item Uses regex intent extraction.
+  \item Coordinates and relative intents become immediate world goals.
+  \item Semantic intents are resolved through semantic map and visual grounding.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How CLIP Is Used}
+\textbf{Model: \texttt{openai/clip-vit-base-patch32}}
+\begin{itemize}
+  \item Encodes image patches and text into aligned 512-d feature space.
+  \item Similarity score computed via cosine alignment.
+  \item Used for object-language grounding, not for direct motor control.
+\end{itemize}
+
+\textbf{Grounding pipeline}
+\begin{itemize}
+  \item Divide camera image into a grid (default 5x5 patches).
+  \item Encode each patch and the text query.
+  \item Select patch with highest similarity score.
+  \item Convert patch column to bearing angle using camera horizontal FOV.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How VLMaps-Lite Semantic Memory Is Used}
+\textbf{Purpose}
+\begin{itemize}
+  \item Build a reusable map of semantic embeddings while robot explores.
+  \item Allow later text queries to retrieve likely target locations.
+\end{itemize}
+
+\textbf{Implementation details}
+\begin{itemize}
+  \item 2D grid map with configurable resolution and size.
+  \item Each observed cell stores running-average CLIP features.
+  \item Query step: text embedding compared against all observed cells.
+  \item Returns highest-score cell if above threshold.
+\end{itemize}
+
+\textbf{Configured defaults}
+\begin{itemize}
+  \item Resolution: 0.2 m per cell.
+  \item Map size: 100x100 (20 m x 20 m area).
+  \item Update interval: 2.0 s.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why LiDAR Fusion Was Added}
+\textbf{Problem}
+\begin{itemize}
+  \item CLIP gives semantic match and image location, but not metric depth.
+\end{itemize}
+
+\textbf{Solution in this project}
+\begin{itemize}
+  \item Convert selected image patch to camera-relative bearing.
+  \item Sample laser scan around matching bearing.
+  \item Use median valid range estimate as object distance.
+  \item Publish goal with stand-off offset (stop before object).
+\end{itemize}
+
+\textbf{Benefit}
+\begin{itemize}
+  \item Practical language-grounded navigation without full 3D reconstruction.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What "VLA" Means in This Codebase Exactly}
+\textbf{Used directly in runtime}
+\begin{itemize}
+  \item Vision-language grounding via CLIP (primary semantic engine).
+  \item Language-to-goal conversion node and semantic map memory.
+\end{itemize}
+
+\textbf{Provided as optional extension hooks}
+\begin{itemize}
+  \item \texttt{vla\_bridge.py} includes adapters for:
+  \item OpenVLA, CogACT, OpenPI, and Octo.
+  \item Each adapter exposes a unified \texttt{predict(...)} API with \texttt{nav\_hint}.
+\end{itemize}
+
+\textbf{Key clarification}
+\begin{itemize}
+  \item Baseline runs today with CLIP path (CPU-compatible).
+  \item Large foundation VLAs are integrated as pluggable advanced modes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Launch and Runtime Setup Implemented}
+\textbf{New launch files}
+\begin{itemize}
+  \item \texttt{vla\_dwa\_demo.launch.py}
+  \item \texttt{vla\_vfh\_demo.launch.py}
+\end{itemize}
+
+\textbf{Runtime composition}
+\begin{itemize}
+  \item TurtleBot3 Waffle model selected (camera available).
+  \item ROS-Gazebo bridges: \texttt{/cmd\_vel}, \texttt{/camera/image\_raw}, \texttt{/camera/camera\_info}.
+  \item Planner node (DWA or VFH+).
+  \item VLA navigation node.
+  \item RViz + goal marker spawner.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Role Separation: Why This Is a Good Design}
+\begin{tabular}{p{0.30\linewidth} p{0.62\linewidth}}
+\toprule
+\textbf{Layer} & \textbf{Responsibility} \\
+\midrule
+VLA layer & Understand command semantics and estimate target location \\
+Local planner & Compute collision-aware velocity commands in real-time \\
+Bridge layer & Translate ROS control to Gazebo transport \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4cm}
+\textbf{Result}
+\begin{itemize}
+  \item Stable navigation behavior retained.
+  \item Semantic interaction added without destabilizing control stack.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What Was Not Changed}
+\begin{itemize}
+  \item DWA core trajectory generation and cost logic.
+  \item VFH+ histogram, masking, and control logic.
+  \item Existing planner topic interfaces for \texttt{/goal\_pose} and \texttt{/cmd\_vel}.
+\end{itemize}
+
+\textbf{Why this matters}
+\begin{itemize}
+  \item Ensures reproducibility and comparability with your original planner behavior.
+  \item Makes VLA layer removable without affecting planner internals.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Current Limitations and Practical Notes}
+\begin{itemize}
+  \item CLIP semantic grounding quality depends on camera viewpoint and lighting.
+  \item Patch-grid grounding is coarse (5x5); it is efficient but not pixel-precise.
+  \item Semantic map stores front-projected features (approximate spatial assignment).
+  \item Large VLA bridges may require substantial GPU memory and extra dependencies.
+  \item OpenPI bridge expects a running policy server endpoint.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How To Present Experimental Results}
+\textbf{Suggested metrics}
+\begin{itemize}
+  \item Goal success rate (semantic and coordinate commands separately).
+  \item Time-to-goal and path length (already tracked by planner metrics).
+  \item Semantic grounding confidence vs success outcome.
+  \item Failure modes: wrong object, no map hit, occluded target.
+\end{itemize}
+
+\textbf{Suggested ablations}
+\begin{itemize}
+  \item CLIP map query on/off.
+  \item Visual grounding fallback on/off.
+  \item DWA vs VFH+ under same language tasks.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Key Takeaways}
+\begin{itemize}
+  \item This project now supports language-guided navigation in ROS2 Jazzy + Gazebo Sim.
+  \item VLA concepts were integrated as a semantic front-end, not as low-level controller.
+  \item CLIP + VLMaps-lite + LiDAR fusion provides a practical and efficient solution.
+  \item Existing DWA and VFH+ planners remain intact and continue to provide safe local control.
+  \item Optional bridge classes prepare the system for future large-model VLA experiments.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Reproducibility Commands}
+\begin{lstlisting}[style=code]
+cd ~/Downloads/final_backup
+bash setup_vla.sh
+source .venv_vla/bin/activate
+source install/setup.bash
+# Launch one demo
+ros2 launch vla_navigation vla_dwa_demo.launch.py
+# or
+ros2 launch vla_navigation vla_vfh_demo.launch.py
+# Send language commands in another terminal
+ros2 run vla_navigation vla_commander
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{References}
+\begin{itemize}
+  \item OpenVLA repository and paper (Kim et al., 2024).
+  \item CogACT repository and paper (Li et al., 2024).
+  \item OpenPI repository (Physical Intelligence).
+  \item Octo repository and publication (RSS 2024).
+  \item VLMaps: Visual Language Maps for Robot Navigation (ICRA 2023).
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,61 @@
+[0.009s] Invoking command in '/home/het/Downloads/final_backup/build/local_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/het/Downloads/final_backup/build/local_planner -- -j20 -l20
+[0.035s] -- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.216s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.221s] -- Found rclcpp: 28.1.13 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.242s] -- Found rosidl_generator_c: 4.6.6 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.248s] -- Found rosidl_generator_cpp: 4.6.6 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.256s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.266s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.310s] -- Found rmw_implementation_cmake: 7.3.2 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.311s] -- Found rmw_fastrtps_cpp: 8.4.3 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.375s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.424s] -- Found rclpy: 7.1.6 (/opt/ros/jazzy/share/rclpy/cmake)
+[0.424s] -- Found geometry_msgs: 5.3.6 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[0.446s] -- Found sensor_msgs: 5.3.6 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.464s] -- Found nav_msgs: 5.3.6 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[0.484s] -- Found visualization_msgs: 5.3.6 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[0.506s] -- Found tf2: 0.36.16 (/opt/ros/jazzy/share/tf2/cmake)
+[0.509s] -- Found tf2_ros: 0.36.16 (/opt/ros/jazzy/share/tf2_ros/cmake)
+[0.590s] -- Found tf2_geometry_msgs: 0.36.16 (/opt/ros/jazzy/share/tf2_geometry_msgs/cmake)
+[0.593s] -- Found eigen3_cmake_module: 0.3.0 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+[0.594s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[0.673s] -- Configuring done (0.6s)
+[0.687s] -- Generating done (0.0s)
+[0.691s] -- Build files have been written to: /home/het/Downloads/final_backup/build/local_planner
+[0.743s] [100%] Built target dwa_planner
+[0.743s] [100%] Built target vfh_planner
+[0.755s] Invoked command in '/home/het/Downloads/final_backup/build/local_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/het/Downloads/final_backup/build/local_planner -- -j20 -l20
+[0.764s] Invoking command in '/home/het/Downloads/final_backup/build/local_planner': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/het/Downloads/final_backup/build/local_planner
+[0.770s] -- Install configuration: ""
+[0.770s] -- Execute custom install script
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/lib/local_planner/dwa_planner
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/lib/local_planner/vfh_planner
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/lib/local_planner/goal_marker_spawner.py
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/launch/dwa_demo.launch.py
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/launch/vfh_demo.launch.py
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/config/dwa_param.yaml
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/config/robot_param.yaml
+[0.771s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/config/vfh_param.yaml
+[0.771s] -- Symlinking: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/config/waffle_robot_param.yaml
+[0.779s] -- Symlinking: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/config/waffle_vfh_param.yaml
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/rviz/dwa_demo.rviz
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/rviz/vfh_demo.rviz
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/worlds/obstacle_world.world
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/include/dwa_planner/dwa_planner.h
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/include/vfh_planner/vfh_planner.h
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/ament_index/resource_index/package_run_dependencies/local_planner
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/ament_index/resource_index/parent_prefix_path/local_planner
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/environment/ament_prefix_path.sh
+[0.790s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/environment/ament_prefix_path.dsv
+[0.791s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/environment/path.sh
+[0.791s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/environment/path.dsv
+[0.791s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/local_setup.bash
+[0.791s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/local_setup.sh
+[0.791s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/local_setup.zsh
+[0.791s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/local_setup.dsv
+[0.791s] -- Symlinking: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.dsv
+[0.799s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/ament_index/resource_index/packages/local_planner
+[0.799s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/cmake/local_plannerConfig.cmake
+[0.799s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/cmake/local_plannerConfig-version.cmake
+[0.799s] -- Up-to-date symlink: /home/het/Downloads/final_backup/install/local_planner/share/local_planner/package.xml
+[0.800s] Invoked command in '/home/het/Downloads/final_backup/build/local_planner' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/het/Downloads/final_backup/build/local_planner
